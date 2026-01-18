@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <!-- Bold Red Gradient -->
+    <linearGradient id="bustaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#dc2626"/>
+      <stop offset="50%" style="stop-color:#991b1b"/>
+      <stop offset="100%" style="stop-color:#7f1d1d"/>
+    </linearGradient>
+
+    <!-- Gold Gradient -->
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+
+    <!-- Explosion Glow -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Inner Glow -->
+    <filter id="innerGlow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Circle with Red Gradient -->
+  <circle cx="50" cy="50" r="48" fill="url(#bustaGradient)" filter="url(#glow)"/>
+
+  <!-- Outer Ring -->
+  <circle cx="50" cy="50" r="45" fill="none" stroke="url(#goldGradient)" stroke-width="2" opacity="0.8"/>
+
+  <!-- Lightning Bolt (Busta Symbol) -->
+  <g filter="url(#innerGlow)">
+    <!-- Main Lightning Bolt -->
+    <polygon
+      points="55,15 35,45 48,45 42,85 65,50 52,50"
+      fill="url(#goldGradient)"
+    />
+
+    <!-- Lightning Highlight -->
+    <polygon
+      points="53,20 40,42 50,42 45,75 60,52 52,52"
+      fill="#fef3c7"
+      opacity="0.6"
+    />
+  </g>
+
+  <!-- Explosion Lines -->
+  <g stroke="url(#goldGradient)" stroke-width="2" stroke-linecap="round" opacity="0.7">
+    <line x1="20" y1="25" x2="28" y2="32"/>
+    <line x1="15" y1="50" x2="25" y2="50"/>
+    <line x1="20" y1="75" x2="28" y2="68"/>
+    <line x1="80" y1="25" x2="72" y2="32"/>
+    <line x1="85" y1="50" x2="75" y2="50"/>
+    <line x1="80" y1="75" x2="72" y2="68"/>
+  </g>
+
+  <!-- Sparkle Dots -->
+  <circle cx="25" cy="20" r="2" fill="#fbbf24"/>
+  <circle cx="75" cy="20" r="2" fill="#fbbf24"/>
+  <circle cx="18" cy="60" r="1.5" fill="#fbbf24"/>
+  <circle cx="82" cy="60" r="1.5" fill="#fbbf24"/>
+
+  <!-- 1000x Text Arc (subtle) -->
+  <text x="50" y="96" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="8" font-weight="bold" fill="#fbbf24" opacity="0.9">
+    1000x
+  </text>
+</svg>
